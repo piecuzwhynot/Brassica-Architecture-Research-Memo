@@ -2,6 +2,8 @@
 
 **Published** · 18 December 2026 · Cauliflower
 
+[Timing data (CSV)](../benchmarks/fused-adamw.csv) · [How to verify the table](../benchmarks/README.md)
+
 PyTorch’s fused AdamW shortened the optimizer update in all four comparisons. At 236M parameters, a full training step took **20.7% and 23.4% less time**. At 94M, one run sped up and the other slowed down.
 
 ## Measurements

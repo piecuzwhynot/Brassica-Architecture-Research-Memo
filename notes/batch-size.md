@@ -2,6 +2,8 @@
 
 **Published** · 18 December 2026 · Cauliflower
 
+[Timing data (CSV)](../benchmarks/batch-size.csv) · [How to verify the table](../benchmarks/README.md)
+
 On a single RTX 5060, the 20.63M-parameter Cauliflower baseline averaged **97,750 tokens/s at 16 sequences per update**. Doubling the batch to 32 reduced mean throughput slightly to 96,601 tokens/s. Both seeds showed the same pattern.
 
 ## Results at equal token counts

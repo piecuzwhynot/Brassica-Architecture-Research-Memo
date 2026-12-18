@@ -4,6 +4,10 @@ Seven experimental notes on the cost of training small language models and measu
 
 **Published · 18 December 2026** · Single NVIDIA GeForce RTX 5060
 
+## Check the measurements
+
+The [benchmark files](benchmarks/README.md) include selected timing data from 16 runs, an offline checker for the AdamW and batch-size tables, and a standalone interval timer for new workloads. From the repository root, run `python -B benchmarks/verify.py` to check the published figures without a GPU.
+
 ## Training measurements
 
 | Report | Main observation | Status |
@@ -27,4 +31,4 @@ Seven experimental notes on the cost of training small language models and measu
 
 **Throughput and cost answer different questions.** Tokens per second measure how quickly the system processes prediction targets. To establish a cost reduction at a given quality, a run must also reach the same quality threshold. Each note states which parts of the run were timed.
 
-**Scope.** These are independent measurements of methods described in the linked literature. The notes report small-scale observations, including negative results. The runs do not establish long-run convergence, multi-GPU performance or production cost. The validation excerpts are correlated within each sample. The reports contain aggregate measurements only. The original text, checkpoints and training pipelines are outside this release.
+**Scope.** These are independent measurements of methods described in the linked literature. The notes report small-scale observations, including negative results. The runs do not establish long-run convergence, multi-GPU performance or production cost. The validation excerpts are correlated within each sample. The original text, checkpoints and training pipelines are outside this release.
