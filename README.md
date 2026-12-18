@@ -1,4 +1,4 @@
-# Brassica Architecture
+# Brassica Architecture Research Memo
 
 Seven experimental notes on the cost of training small language models and measuring what they predict. The training runs use Cauliflower, the language model in [Brassica](https://github.com/piecuzwhynot/Brassica). Two separate diagnostics use a fixed Qwen checkpoint.
 
