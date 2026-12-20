@@ -30,4 +30,4 @@ These are small-scale tests of existing ideas. The project owner contributed res
 
 ## License
 
-Copyright 2026 Eugene Shim Wei Ping. This project is licensed under the [Apache License 2.0](LICENSE).
+This project is licensed under the [Apache License 2.0](LICENSE).
