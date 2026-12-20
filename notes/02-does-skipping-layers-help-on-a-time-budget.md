@@ -1,4 +1,4 @@
-# Whole-batch layer dropping under two training budgets
+# Does skipping layers help when training time is limited?
 
 **Published** · 18 December 2026 · Cauliflower
 
@@ -41,3 +41,11 @@ The two protocols used different training windows and learning-rate schedules. I
 ## Related work
 
 This is an independent measurement of established ideas from [Fan, Grave and Joulin, 2019](https://arxiv.org/abs/1909.11556) and [Elhoushi et al., 2026](https://arxiv.org/abs/2609.05275).
+
+The project owner asked for comparisons at both fixed data volume and fixed training time.
+
+---
+
+[Related question · Can shuffling or mixing data save training time?](13-can-shuffling-or-mixing-data-save-training-time.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)

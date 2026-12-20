@@ -1,4 +1,4 @@
-# Fused AdamW on a single RTX 5060
+# Does fused AdamW speed up the whole training step?
 
 **Published** · 18 December 2026 · Cauliflower
 
@@ -30,3 +30,11 @@ Full-step time includes the forward pass, backward pass and gradient clipping. A
 Within each pair the first forward losses matched, but the gradient norms already differed before the first update. With seed 1337, replaying identical sampled gradients gave a maximum first-update weight difference of about 7.45 × 10⁻⁹. Recomputing the gradients and using the same optimizer produced sampled differences up to 4.98 × 10⁻⁵. These short runs establish a timing result. They do not establish lower cost to reach a given quality.
 
 We used the existing [PyTorch AdamW implementation](https://docs.pytorch.org/docs/2.11/generated/torch.optim.AdamW.html). See also [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101).
+
+The project owner asked whether faster updates reduce the time spent training.
+
+---
+
+[Related question · Can a larger batch train faster on the same data?](10-can-a-larger-batch-train-faster-on-the-same-data.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)

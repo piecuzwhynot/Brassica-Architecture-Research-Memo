@@ -1,4 +1,4 @@
-# How much does removing one feed-forward network change loss?
+# What happens if you remove one feed-forward layer?
 
 **Published** · 18 December 2026 · Qwen2.5-0.5B Base
 
@@ -6,7 +6,7 @@ Removing one feed-forward network (FFN) at a time raised mean next-token loss in
 
 ## Method
 
-We used the [same two samples](qwen-punctuation.md), each with 16,384 targets. We scored the unchanged BF16 model first. We then omitted the FFN residual contribution at one of the 24 layers, kept attention active, and restored the full model before testing the next layer. All weights stayed fixed. The checkpoint is available under the [Apache 2.0 license](https://huggingface.co/Qwen/Qwen2.5-0.5B/blob/main/LICENSE).
+We used the [same two samples](05-is-the-token-after-punctuation-harder-to-predict.md), each with 16,384 targets. We scored the unchanged BF16 model first. We then omitted the FFN residual contribution at one of the 24 layers, kept attention active, and restored the full model before testing the next layer. All weights stayed fixed. The checkpoint is available under the [Apache 2.0 license](https://huggingface.co/Qwen/Qwen2.5-0.5B/blob/main/LICENSE).
 
 ## Results
 
@@ -46,3 +46,11 @@ We multiplied each FFN output by a temporary scalar and differentiated the loss 
 Omitting an FFN changes the forward computation. Freezing its weights during training leaves that computation in place. This test cannot establish training savings, the effect of retraining, or the safety of skipping computation on selected inputs. The 48 comparisons reuse two samples and one checkpoint.
 
 Related work on selective FFN execution includes [FFN-SkipLLM (2024)](https://arxiv.org/abs/2404.03865). This note reports a separate single-layer diagnostic.
+
+The project owner proposed an independent check on an existing open model.
+
+---
+
+[Related question · Is the token after punctuation harder to predict?](05-is-the-token-after-punctuation-harder-to-predict.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)

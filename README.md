@@ -1,34 +1,29 @@
 # Brassica Architecture Research Memo
 
-Seven experimental notes on the cost of training small language models and measuring what they predict. The training runs use Cauliflower, the language model in [Brassica](https://github.com/piecuzwhynot/Brassica). Two separate diagnostics use a fixed Qwen checkpoint.
+**Which changes help a small language model learn more in the same time?** We measure training speed, GPU memory and prediction quality on a single RTX 5060. The training experiments use Cauliflower, the language model in [Brassica](https://github.com/piecuzwhynot/Brassica). Two separate tests examine a fixed Qwen2.5-0.5B checkpoint.
 
-**Published · 18 December 2026** · Single NVIDIA GeForce RTX 5060
+[Browse all 13 questions](notes/README.md) · [Check the measurements](benchmarks/README.md) · [Try the interval timer](benchmarks/intervals.py)
 
-## Check the measurements
+## Start with your constraint
 
-The [benchmark files](benchmarks/README.md) include selected timing data from 16 runs, an offline checker for the AdamW and batch-size tables, and a standalone interval timer for new workloads. From the repository root, run `python -B benchmarks/verify.py` to check the published figures without a GPU.
-
-## Training measurements
-
-| Report | Main observation | Status |
+| If you want to… | Read this experiment | Main result |
 |---|---|---|
-| [Fused AdamW](notes/fused-adamw.md) | The optimizer ran faster in all four comparisons. Full-step speed improved consistently only at 236M. | Published |
-| [Batch size](notes/batch-size.md) | Throughput leveled off around 16 sequences per update in the 20.63M baseline. | Published |
-| [Learning rate](notes/learning-rate.md) | A lower rate improved short continuations, with a larger effect at the later starting point. | Published |
-| [Whole-batch layer dropping](notes/layer-dropping.md) | The result changed with the budget. Full depth had lower loss at equal token counts, while layer dropping had lower loss in short timed runs. | Published |
-| [Static low-rank residuals](notes/shared-residual.md) | Direct weight sharing beat the tested residual variant on throughput and timed validation loss. | Published |
+| Train on the same data in less time | [Can a larger batch train faster?](notes/10-can-a-larger-batch-train-faster-on-the-same-data.md) | Moving from 4 to 8 sequences saved 23.06% of training time and raised peak memory allocation by 44.35%. |
+| Fit a batch into less memory | [How much does gradient accumulation save?](notes/09-how-much-memory-does-gradient-accumulation-save.md) | The biggest saving came during startup. Steady training used only 2.45% less memory. |
+| Decide when to reduce the learning rate | [Does a later cut help?](notes/08-does-cutting-the-learning-rate-later-help.md) | The schedule that looked worst midway through the first test finished first. |
+| Check whether a speedup holds up | [Can shuffling or mixing data save time?](notes/13-can-shuffling-or-mixing-data-save-training-time.md) | Shuffling reached the reference loss sooner on one sample and later on another. |
+| Understand a model’s mistakes | [Is the token after punctuation harder to predict?](notes/05-is-the-token-after-punctuation-harder-to-predict.md) | Qwen’s accuracy depended on which side of a punctuation mark we measured. |
 
-## Fixed-model diagnostics
+## New on 20 December 2026
 
-| Report | Main observation | Status |
-|---|---|---|
-| [Punctuation and the next token](notes/qwen-punctuation.md) | Predicting punctuation and predicting the token after it gave different accuracy patterns. | Published |
-| [Removing one feed-forward network at a time](notes/qwen-ffn.md) | Every removal increased mean loss on both samples. Local derivatives often predicted the wrong direction for a complete removal. | Published |
+Six new reports cover [learning-rate timing](notes/08-does-cutting-the-learning-rate-later-help.md), [gradient accumulation](notes/09-how-much-memory-does-gradient-accumulation-save.md), [batch size](notes/10-can-a-larger-batch-train-faster-on-the-same-data.md), [gradient clipping](notes/11-does-looser-gradient-clipping-improve-predictions.md), [initial weights and data](notes/12-what-matters-more-starting-weights-or-training-data.md), and [data order and mixtures](notes/13-can-shuffling-or-mixing-data-save-training-time.md).
 
-## Reading the results
+The [question index](notes/README.md) also links to the earlier optimizer, layer skipping, weight sharing and prediction tests. If you bookmarked an earlier filename, the [original seven notes](https://github.com/piecuzwhynot/Brassica-Architecture-Research-Memo/tree/de20fddf729e90c0a3e37267559d3fbf9b811995/notes) remain available.
 
-**Lower loss is better.** Each comparison uses next-token negative log-likelihood in nats. Compare values within a matched experiment. Different tokenizers, data slices and training budgets change the scale.
+## Read the numbers
 
-**Throughput and cost answer different questions.** Tokens per second measure how quickly the system processes prediction targets. To establish a cost reduction at a given quality, a run must also reach the same quality threshold. Each note states which parts of the run were timed.
+**Lower loss means better predictions on the sample being scored.** We report next-token negative log-likelihood in nats. Results on different samples can move in opposite directions. A lower score alone does not establish better task performance.
 
-**Scope.** These are independent measurements of methods described in the linked literature. The notes report small-scale observations, including negative results. The runs do not establish long-run convergence, multi-GPU performance or production cost. The validation excerpts are correlated within each sample. The original text, checkpoints and training pipelines are outside this release.
+**Measure speed and learning separately.** Throughput counts prediction targets per second. Time to a reference loss also depends on how many updates the run needs. We report misses and timing boundaries so readers can see which comparisons held up.
+
+These are small-scale tests of existing ideas. The project owner contributed research questions and evaluation criteria. Astra, the project’s AI research assistant, helped design, run and check experiments. Each note credits relevant prior work. The [public measurements and Python tools](benchmarks/README.md) support arithmetic checks without a GPU. Model weights, training text and full training programs are outside this release.

@@ -1,4 +1,4 @@
-# When a larger batch stops improving throughput
+# When do larger batches stop getting faster?
 
 **Published** · 18 December 2026 · Cauliflower
 
@@ -30,3 +30,11 @@ The memory column reports the maximum PyTorch reservation during timing, includi
 At 32 sequences per update, the model received one eighth as many updates as it did at four. We kept the same peak learning rate across batch sizes. The lowest short-run loss occurred at four sequences per update for both seeds. A longer run with separate learning-rate tuning would be needed to establish which batch minimizes time to a target loss.
 
 For background on how the useful batch size can change during training, see [An Empirical Model of Large-Batch Training](https://arxiv.org/abs/1812.06162).
+
+The project owner asked how warm-up affects the speed shown during training.
+
+---
+
+[Related question · How much GPU memory does gradient accumulation save?](09-how-much-memory-does-gradient-accumulation-save.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)

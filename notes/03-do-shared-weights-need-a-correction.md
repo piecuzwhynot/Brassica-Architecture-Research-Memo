@@ -1,4 +1,4 @@
-# Static low-rank residuals on shared feed-forward weights
+# Does adding a correction to shared weights help?
 
 **Published** · 18 December 2026 · Cauliflower
 
@@ -55,3 +55,11 @@ The additional matrix operations are a plausible source of overhead. These measu
 ## Related work
 
 [Lan et al., 2019](https://arxiv.org/abs/1909.11942) studied cross-layer sharing in ALBERT. [Wang and Li, 2023](https://arxiv.org/abs/2310.02489) studied shared weights with residual low-rank terms in ResidualTransformer. This note reports a separate Cauliflower comparison.
+
+The project owner suggested testing how layers might reuse parameters.
+
+---
+
+[Related question · What happens if you remove one feed-forward layer?](06-what-if-you-remove-one-feed-forward-layer.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)

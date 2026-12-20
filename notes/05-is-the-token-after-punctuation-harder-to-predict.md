@@ -1,4 +1,4 @@
-# Predicting punctuation and predicting what follows it
+# Is the token after punctuation harder to predict?
 
 **Published** · 18 December 2026 · Qwen2.5-0.5B Base
 
@@ -22,3 +22,11 @@ We drew two disjoint sets of 64 windows from one validation corpus, using sampli
 We decoded each token separately, trimmed whitespace and counted it as punctuation if the remaining string was nonempty and every character belonged to a Unicode punctuation category. This rule can miss punctuation split across multiple byte tokens. We did not stratify by language.
 
 Only the last token already read is available when deciding how much computation to spend on the next prediction. Using the upcoming token's category would leak the answer. These averages do not establish that punctuation causes the difference or that the pattern holds in other corpora.
+
+The project owner suggested testing a small, publicly available model as an independent check.
+
+---
+
+[Related question · What happens if you remove one feed-forward layer?](06-what-if-you-remove-one-feed-forward-layer.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)

@@ -1,4 +1,4 @@
-# Reducing the learning rate during training
+# What happens when you halve the learning rate?
 
 **Published** · 18 December 2026 · Cauliflower
 
@@ -24,3 +24,11 @@ We trained two baseline trajectories on one NVIDIA GeForce RTX 5060 using PyTorc
 This was an exploratory comparison. The two starting points share a training history within each seed. We measured short-term validation loss at equal data exposure. The experiment does not establish the best long-run schedule or how much training time a lower rate might save.
 
 For a broader study of learning-rate changes during language-model training, see [Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations](https://arxiv.org/abs/2405.18392).
+
+The project owner asked whether better predictions could justify a similar training cost.
+
+---
+
+[Related question · Does cutting the learning rate later help?](08-does-cutting-the-learning-rate-later-help.md)
+
+[All 13 questions](README.md) · [Project overview](../README.md)
