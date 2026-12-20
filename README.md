@@ -27,3 +27,7 @@ The [question index](notes/README.md) also links to the earlier optimizer, layer
 **Measure speed and learning separately.** Throughput counts prediction targets per second. Time to a reference loss also depends on how many updates the run needs. We report misses and timing boundaries so readers can see which comparisons held up.
 
 These are small-scale tests of existing ideas. The project owner contributed research questions and evaluation criteria. Astra, the project’s AI research assistant, helped design, run and check experiments. Each note credits relevant prior work. The [public measurements and Python tools](benchmarks/README.md) support arithmetic checks without a GPU. Model weights, training text and full training programs are outside this release.
+
+## License
+
+Copyright 2026 Eugene Shim Wei Ping. This project is licensed under the [Apache License 2.0](LICENSE).
