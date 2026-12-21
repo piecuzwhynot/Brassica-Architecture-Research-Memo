@@ -1,6 +1,6 @@
 # Brassica Architecture Research Memo
 
-**Which changes help a small language model learn more in the same time?** We measure training speed, GPU memory and prediction quality on a single RTX 5060. The training experiments use Cauliflower, the language model in [Brassica](https://github.com/piecuzwhynot/Brassica). Two separate tests examine a fixed Qwen2.5-0.5B checkpoint.
+**Which changes help a small language model learn more in the same time?** We measure training speed, GPU memory and prediction quality. The training experiments use Cauliflower, the language model in [Brassica](https://github.com/piecuzwhynot/Brassica). Two separate tests examine a fixed Qwen2.5-0.5B checkpoint.
 
 [Browse all 13 questions](notes/README.md) · [Check the measurements](benchmarks/README.md) · [Try the interval timer](benchmarks/intervals.py)
 
