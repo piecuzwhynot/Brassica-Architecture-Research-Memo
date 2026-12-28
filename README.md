@@ -4,6 +4,22 @@
 
 [Browse all 13 questions](notes/README.md) · [Check the measurements](benchmarks/README.md) · [Try the interval timer](benchmarks/intervals.py)
 
+## What are these notes?
+
+These 13 notes ask which changes help a small language model learn more in the same time, and what each change does to training speed, GPU memory and prediction quality. Eleven studies train Cauliflower and change the optimizer, layer skipping, shared feed-forward weights, batch size, gradient accumulation, learning rate, gradient clipping, starting weights, or the order and mixture of the training data. Two separate tests keep a Qwen2.5-0.5B checkpoint fixed and look at punctuation predictions and at removing one feed-forward network at a time. The [question index](notes/README.md) lists every note.
+
+Two points run through the notes:
+
+- A faster step is not by itself a lower cost to a given quality. As stated under "Read the numbers", time to a reference loss also depends on how many updates the run needs. A short timing result does not establish that cost.
+- Results can depend on the budget and on the sample. Skipping layers raised loss at equal token counts and lowered it under a short time limit. Reshuffling the training data reached a reference loss sooner on one sample and later on another.
+
+## How the comparisons were run
+
+- **Matched conditions where a setting is under test.** Training comparisons keep the starting weights and the training examples fixed within a pair when the note says so, and change the setting under test. The two Qwen tests score the same fixed checkpoint on two samples.
+- **Run order reversed where timing could be affected.** Several timed comparisons run the second pair in the opposite order, including the fused AdamW, shared-weight, batch-size, gradient-accumulation, learning-rate and clipping studies.
+- **Equal data and equal time kept separate.** Where both were measured, results at equal token counts and results under a time limit are reported separately, because a faster run can process more tokens in the same time.
+- **Results that went against a change are kept.** The notes report those outcomes as they came out, including the rank-16 correction losing to direct weight sharing, every feed-forward removal increasing loss, and a reshuffle that helped one training sample and hurt the other.
+
 ## Start with your constraint
 
 | If you want to… | Read this experiment | Main result |
